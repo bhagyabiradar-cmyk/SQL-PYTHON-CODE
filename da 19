@@ -1,0 +1,40 @@
+
+print("STUDENT RANKING SYSTEM")
+
+# Student records
+students = [
+    {"name": "Bhagya", "marks": 84},
+    {"name": "Asha", "marks": 92},
+    {"name": "Ravi", "marks": 35},
+    {"name": "Meena", "marks": 78}
+]
+
+# 1. LAMBDA
+square = lambda number: number * number
+print("Square of 5:", square(5))
+
+# 2. MAP
+upper_names = list(
+    map(lambda student: student["name"].upper(), students)
+)
+print("Student names:", upper_names)
+
+# 3. FILTER
+passed_students = list(
+    filter(lambda student: student["marks"] >= 40, students)
+)
+
+print("\nPassed students:")
+for student in passed_students:
+    print(student["name"], "-", student["marks"])
+
+# 4. SORTED and KEY
+ranked_students = sorted(
+    students,
+    key=lambda student: student["marks"],
+    reverse=True
+)
+
+print("\nStudent ranking:")
+for student in ranked_students:
+    print(student["name"], "-", student["marks"])
